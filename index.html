@@ -3,244 +3,593 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>剣道部 新入部員募集 | 紫紺の決意</title>
-    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <title>株式会社Shepperd | 岐阜県特化型 人材採用代行</title>
     
+    <!-- Google Fonts: 親しみやすさと、しっかりした芯の強さを感じるフォント選定 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+
     <style>
+        /* --- カラーパレット：岐阜の自然(緑) × 若さと情熱(オレンジ) --- */
         :root {
-            /* COLOR CHANGE: Main background set to deep noble purple */
-            --bg-color: #12051c; /* 深い紫紺 */
-            --bg-card: #1e0a2e;  /* カード用の少し明るい紫 */
-            --border-color: #3a1554; /* 境界線用の紫 */
-            --text-color: #f4f4f4;
-            --accent-color: #bf242a; /* Japanese Red (Ake-iro) remains */
+            --primary-color: #e67e22; /* 元気なオレンジ */
+            --primary-dark: #d35400;
+            --secondary-color: #27ae60; /* 新緑のグリーン */
+            --accent-bg: #fdfaf6;     /* 温かいオフホワイト */
+            --text-main: #2c3e50;
+            --font-title: 'Zen Kaku Gothic New', sans-serif;
+            --font-body: 'Noto Sans JP', sans-serif;
         }
-        
+
+        /* --- リセット & 基本設定 --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: 'Shippori Mincho', serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
+            font-family: var(--font-body);
+            color: var(--text-main);
+            background-color: #fff;
+            line-height: 1.8;
             overflow-x: hidden;
-            cursor: none;
         }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        img { width: 100%; height: auto; display: block; }
 
-        /* Noise Texture */
-        .noise-overlay {
+        /* --- 共通コンポーネント --- */
+        .container { width: 90%; max-width: 1100px; margin: 0 auto; }
+        .section-padding { padding: 100px 0; }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: #fff;
+            padding: 20px 60px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 10px 20px rgba(230, 126, 34, 0.4);
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+            z-index: 1;
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.2);
+            transform: skewX(-20deg);
+            transition: 0.5s;
+            z-index: -1;
+        }
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(230, 126, 34, 0.5);
+        }
+        .btn:hover::before { left: 100%; }
+
+        /* --- ヘッダー --- */
+        header {
             position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 999;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+        }
+        .logo {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+        }
+        .logo span { color: var(--primary-color); margin-right: 5px; font-size: 2rem; line-height: 1; }
+        
+        nav ul { display: flex; gap: 30px; list-style: none; }
+        nav li a { font-weight: 700; font-size: 0.95rem; }
+        nav li a:hover { color: var(--primary-color); }
+
+        /* --- ヒーローセクション（動きを強化） --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: #000; /* 画像ロード前の背景 */
+        }
+
+        /* 背景画像のアニメーション（ズームイン＆パン） */
+        .hero-bg {
+            position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIj48ZmlsdGVyIGlkPSJnoiPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjY1IiBudW1PY3RhdmVzLTMiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjZykiIG9wYWNpdHk9IjAuMDUiLz48L3N2Zz4=');
-            pointer-events: none;
-            z-index: 50;
-            opacity: 0.4;
+            background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80') center/cover no-repeat;
+            opacity: 0.6;
+            animation: heroBgMove 15s ease-in-out infinite alternate;
+        }
+        @keyframes heroBgMove {
+            0% { transform: scale(1) translate(0, 0); }
+            100% { transform: scale(1.2) translate(-20px, 0); }
         }
 
-        /* Custom Cursor */
-        .cursor-dot { 
-            position: fixed; top: 0; left: 0; width: 8px; height: 8px; 
-            background: var(--accent-color); border-radius: 50%; pointer-events: none; z-index: 100; transform: translate(-50%, -50%);
-        }
-        .cursor-circle { 
-            position: fixed; top: 0; left: 0; width: 40px; height: 40px; 
-            border: 1px solid rgba(240, 240, 240, 0.3); border-radius: 50%; pointer-events: none; z-index: 100; transform: translate(-50%, -50%); transition: all 0.3s;
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0.9), rgba(255,255,255,0.6));
         }
 
-        /* Utility Classes */
-        .tategaki { writing-mode: vertical-rl; text-orientation: upright; letter-spacing: 0.2em; }
-        .bg-purple-card { background-color: var(--bg-card); }
-        .border-purple { border-color: var(--border-color); }
-
-        /* Hero Section Adjustments */
-        .hero-bg-image {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            object-fit: cover; opacity: 0.3; /* 画像を暗く落とす */
-            filter: grayscale(50%) contrast(120%); /* 少し色味を落として雰囲気を出す */
-            z-index: 0;
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: left;
+            width: 90%;
+            max-width: 1000px;
         }
-        .hero-content { z-index: 10; }
 
-        /* Image Masking Effect */
-        .mask-container { position: relative; overflow: hidden; }
-        .mask-overlay {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: var(--bg-color); transform-origin: top; z-index: 2;
+        /* テキストアニメーション：下からスッ、左からライン */
+        .anim-box { overflow: hidden; margin-bottom: 10px; }
+        .anim-text {
+            display: block;
+            transform: translateY(100%);
+            opacity: 0;
+            animation: textSlideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .delay-1 { animation-delay: 0.3s; }
+        .delay-2 { animation-delay: 0.5s; }
+        .delay-3 { animation-delay: 0.7s; } /* ボタン用 */
+
+        @keyframes textSlideUp {
+            0% { transform: translateY(100%); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        /* キャッチコピーの強調 */
+        .hero-badge {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 8px 20px;
+            font-weight: bold;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            transform: translateX(-50px);
+            opacity: 0;
+            animation: slideInLeft 0.8s ease forwards 0.2s;
+        }
+        @keyframes slideInLeft {
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .hero h1 {
+            font-family: var(--font-title);
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            color: #222;
+        }
+        .hero h1 strong {
+            background: linear-gradient(transparent 70%, #ffd700 70%);
+        }
+
+        /* スクロールダウンの動き */
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            color: var(--text-main);
+            animation: fadeBlink 2s infinite;
+        }
+        .scroll-down::after {
+            content: '';
+            display: block;
+            width: 1px;
+            height: 60px;
+            background: var(--text-main);
+            margin: 10px auto 0;
+            animation: lineExtend 2s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+        }
+        @keyframes lineExtend {
+            0% { height: 0; opacity: 0; }
+            50% { height: 60px; opacity: 1; }
+            100% { height: 0; opacity: 0; transform: translateY(60px); }
+        }
+
+        /* --- セクション2以降のデザイン（動きのあるレイアウト） --- */
+        
+        /* 課題セクション */
+        .problem-section {
+            background-color: var(--accent-bg);
+            position: relative;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-family: var(--font-title);
+            margin-bottom: 60px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-color);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .problem-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: 0.4s;
+            border-left: 5px solid #ccc;
+        }
+        .problem-card:hover {
+            transform: translateY(-10px);
+            border-left-color: var(--primary-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .problem-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .problem-icon {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        /* 強み（ジグザグレイアウト） */
+        .strength-row {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+        .strength-row:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        .strength-img {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 20px 20px 0 var(--accent-bg);
+        }
+        .strength-img img {
+            transition: transform 0.5s;
+        }
+        .strength-row:hover .strength-img img {
+            transform: scale(1.05);
+        }
+        .strength-text {
+            flex: 1;
+        }
+        .strength-num {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #ececec;
+            line-height: 1;
+            margin-bottom: -20px;
+            position: relative;
+            z-index: -1;
+        }
+        .strength-head {
+            font-size: 1.8rem;
+            font-family: var(--font-title);
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        /* --- 代表挨拶（写真変更に対応したデザイン） --- */
+        .rep-section {
+            background: #fff;
+            padding-bottom: 0;
+        }
+        .rep-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+        }
+        .rep-image-box {
+            flex: 0 0 400px;
+            position: relative;
         }
         
-        /* Gallery Card Styles */
-        .gallery-card-img {
-            width: 100%; height: 250px; object-fit: cover;
-            filter: grayscale(30%) brightness(0.8); transition: all 0.5s;
+        /* 写真の装飾：勢いと若さを表現 */
+        .rep-image-box img {
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            position: relative;
+            z-index: 2;
         }
-        .group:hover .gallery-card-img { filter: grayscale(0%) brightness(1); }
+        .rep-image-box::before {
+            content: '';
+            position: absolute;
+            top: -20px; left: -20px;
+            width: 60%; height: 60%;
+            background: var(--primary-color);
+            border-radius: 50%;
+            z-index: 1;
+            opacity: 0.2;
+        }
+        .rep-image-box::after {
+            content: '';
+            position: absolute;
+            bottom: -20px; right: -20px;
+            width: 100%; height: 80%;
+            border: 3px solid var(--secondary-color);
+            border-radius: 20px;
+            z-index: 1;
+        }
 
+        .rep-message {
+            flex: 1;
+        }
+        .rep-catch {
+            font-size: 2rem;
+            font-weight: bold;
+            line-height: 1.4;
+            margin-bottom: 30px;
+            background: linear-gradient(transparent 60%, #ffecd1 60%);
+            display: inline-block;
+        }
+
+        /* 会社概要 */
+        .company-bg {
+            background: var(--text-main);
+            color: #fff;
+            margin-top: 100px;
+            padding: 80px 0;
+        }
+        .company-table {
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            border-collapse: collapse;
+        }
+        .company-table th, .company-table td {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            text-align: left;
+        }
+        .company-table th { color: var(--primary-color); width: 30%; }
+
+        /* CTA */
+        .cta-section {
+            text-align: center;
+            background: #fff;
+            padding: 100px 0;
+        }
+
+        /* --- レスポンシブ --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .strength-row, .strength-row:nth-child(even), .rep-container {
+                flex-direction: column;
+                gap: 30px;
+            }
+            .rep-image-box { width: 100%; flex: auto; }
+            nav { display: none; }
+            .header-inner { padding: 15px; }
+        }
+        
+        /* アニメーション用クラス */
+        .fade-up { opacity: 0; transform: translateY(30px); transition: 1s; }
+        .fade-up.active { opacity: 1; transform: translateY(0); }
     </style>
 </head>
-<body class="antialiased selection:bg-red-900 selection:text-white">
+<body>
 
-    <div class="noise-overlay"></div>
-    <div class="cursor-dot"></div>
-    <div class="cursor-circle"></div>
+    <header>
+        <div class="logo"><span>●</span>Shepperd</div>
+        <nav>
+            <ul>
+                <li><a href="#problem">課題</a></li>
+                <li><a href="#strengths">解決策</a></li>
+                <li><a href="#representative">代表挨拶</a></li>
+                <li><a href="#contact" style="color:var(--primary-color)">お問い合わせ</a></li>
+            </ul>
+        </nav>
+    </header>
 
-    <nav class="fixed top-0 w-full p-8 flex justify-between items-center z-40 mix-blend-difference opacity-0 nav-bar">
-        <div class="text-xl font-bold tracking-widest">剣道部</div>
-        <div class="text-sm tracking-widest hover:text-red-500 transition-colors cursor-pointer">MENU</div>
-    </nav>
+    <!-- ヒーローセクション：動きを強化 -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content container">
+            <div class="hero-badge">岐阜県限定・中小企業専門</div>
+            
+            <div class="anim-box">
+                <h1 class="anim-text delay-1">
+                    求人を出しても応募ゼロ…<br>
+                    その原因、<br>
+                    <strong>広告費ではありません。</strong>
+                </h1>
+            </div>
 
-    <section class="h-screen w-full flex flex-col justify-center items-center relative overflow-hidden">
-        <img src="https://images.unsplash.com/photo-1618828677201-07d8a5040603?q=80&w=2070&auto=format&fit=crop" 
-             alt="Kendo Impact" class="hero-bg-image hero-img-anim scale-110">
-        
-        <div class="absolute w-[600px] h-[600px] border border-purple-900/30 rounded-full opacity-20 scale-0 enso-circle z-0"></div>
-        
-        <div class="text-center hero-content mix-blend-lighten">
-            <h1 class="hero-text text-6xl md:text-9xl font-bold mb-6 tracking-tighter">
-                <span>一</span><span>瞬</span><span>を</span><span class="text-red-700">、</span><br>
-                <span>生</span><span>き</span><span>る</span><span>。</span>
-            </h1>
-            <p class="mt-8 text-sm md:text-base tracking-[0.5em] text-purple-200 opacity-0 hero-sub">THE AESTHETICS OF A MOMENT</p>
-        </div>
+            <div class="anim-box">
+                <p class="anim-text delay-2" style="font-size: 1.2rem; font-weight: 500;">
+                    「地方だから人が来ない」は間違いです。<br>
+                    若いエネルギーとデジタルの力で、<br>
+                    御社の魅力を"欲しい人材"へダイレクトに届けます。
+                </p>
+            </div>
 
-        <div class="absolute bottom-10 right-10 tategaki text-xs text-purple-300 opacity-0 scroll-hint z-10">
-            紫紺の魂、此処に在り
-            <div class="w-[1px] h-16 bg-purple-400 mt-4 animate-bounce"></div>
-        </div>
-    </section>
-
-    <section class="min-h-screen w-full flex flex-col md:flex-row items-center justify-center py-20 relative z-10">
-        <div class="w-full md:w-1/2 h-[60vh] md:h-[80vh] relative mask-container mx-8">
-            <img src="https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=2070&auto=format&fit=crop" 
-                 alt="Kendo Bogu" 
-                 class="object-cover w-full h-full filter brightness-75 contrast-125">
-            <div class="mask-overlay"></div>
-        </div>
-        
-        <div class="w-full md:w-1/3 p-8 z-10">
-            <h2 class="text-4xl md:text-6xl font-bold mb-12 tategaki leading-loose split-text">
-                静寂が<br>
-                <span class="text-red-700">轟音</span>に変わる
-            </h2>
-            <p class="text-purple-200 leading-relaxed mb-6 fade-in-text text-sm md:text-base">
-                面越しの視線。竹刀が風を切る音。<br>
-                張り詰めた空気の中で、<br>
-                自分自身と向き合う時間がある。<br><br>
-                ここは、ただ戦う場所ではない。<br>
-                心を磨く道場だ。
-            </p>
-        </div>
-    </section>
-
-    <section class="h-screen w-full bg-[#12051c] relative overflow-hidden flex items-center justify-center" id="gallery-section">
-        <div class="absolute top-10 left-10 text-xl font-bold tracking-widest z-20 text-purple-200">活動風景</div>
-        
-        <div class="flex gap-8 px-20 gallery-wrapper transform translate-x-full">
-            <div class="w-[350px] bg-purple-card border border-purple p-0 flex flex-col hover:border-red-900 transition-colors duration-500 group cursor-pointer overflow-hidden relative">
-                <img src="https://images.unsplash.com/photo-1604393149000-9643a96c97e3?q=80&w=1974&auto=format&fit=crop" alt="Training" class="gallery-card-img">
-                <div class="p-6 flex flex-row-reverse justify-between h-full relative z-10">
-                     <h3 class="text-2xl font-bold tategaki mt-4">鍛錬の日常</h3>
-                     <div class="flex flex-col justify-between items-start">
-                        <div class="text-4xl text-purple-700 font-bold group-hover:text-red-700 transition-colors">01</div>
-                        <div class="text-xs text-purple-400 tracking-widest tategaki">DAILY PRACTICE</div>
-                     </div>
+            <div class="anim-box" style="margin-top: 40px; overflow: visible;">
+                <div class="anim-text delay-3">
+                    <a href="#contact" class="btn">無料相談で解決策を聞く</a>
                 </div>
             </div>
-            <div class="w-[350px] bg-purple-card border border-purple p-0 flex flex-col hover:border-red-900 transition-colors duration-500 group cursor-pointer overflow-hidden relative">
-                <img src="https://plus.unsplash.com/premium_photo-1664301346516-650796d70e72?q=80&w=1974&auto=format&fit=crop" alt="Match" class="gallery-card-img">
-                <div class="p-6 flex flex-row-reverse justify-between h-full relative z-10">
-                    <h3 class="text-2xl font-bold tategaki mt-4">一瞬の勝負</h3>
-                    <div class="flex flex-col justify-between items-start">
-                       <div class="text-4xl text-purple-700 font-bold group-hover:text-red-700 transition-colors">02</div>
-                       <div class="text-xs text-purple-400 tracking-widest tategaki">THE MATCH</div>
-                    </div>
-               </div>
-            </div>
-             <div class="w-[350px] bg-purple-card border border-purple p-0 flex flex-col hover:border-red-900 transition-colors duration-500 group cursor-pointer overflow-hidden relative">
-                <img src="https://images.unsplash.com/photo-1533561304446-91c1199687ae?q=80&w=2067&auto=format&fit=crop" alt="Spirit" class="gallery-card-img">
-                <div class="p-6 flex flex-row-reverse justify-between h-full relative z-10">
-                    <h3 class="text-2xl font-bold tategaki mt-4">繋がる想い</h3>
-                    <div class="flex flex-col justify-between items-start">
-                       <div class="text-4xl text-purple-700 font-bold group-hover:text-red-700 transition-colors">03</div>
-                       <div class="text-xs text-purple-400 tracking-widest tategaki">TEAM SPIRIT</div>
-                    </div>
-               </div>
+        </div>
+        <div class="scroll-down">SCROLL</div>
+    </section>
+
+    <!-- 課題セクション -->
+    <section id="problem" class="section-padding problem-section">
+        <div class="container fade-up">
+            <h2 class="section-title">社長、こんなお悩みで消耗していませんか？</h2>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3><span class="problem-icon">✖</span> 反応がない</h3>
+                    <p>大手サイトに高い掲載費を払っても、閲覧数すら伸びない。岐阜の求職者がどこを見ているのか分からない。</p>
+                </div>
+                <div class="problem-card">
+                    <h3><span class="problem-icon">✖</span> ミスマッチ</h3>
+                    <p>やっと応募が来ても、「思っていた仕事と違う」とすぐに辞めてしまう。若手の考え方が理解できない。</p>
+                </div>
+                <div class="problem-card">
+                    <h3><span class="problem-icon">✖</span> 時間がない</h3>
+                    <p>専任の採用担当がおらず、社長自ら面接調整や書類選考を行っており、本業に集中できない。</p>
+                </div>
             </div>
         </div>
     </section>
 
-    <section class="h-[70vh] w-full flex flex-col justify-center items-center relative z-10">
-        <div class="text-center z-10">
-            <p class="mb-6 text-purple-300 tracking-widest">初心者、経験者、求ム。</p>
-            <h2 class="text-5xl md:text-8xl font-bold mb-12 hover:text-red-700 transition-colors duration-700 cursor-pointer cta-title">
-                入部希望
-            </h2>
-            <a href="#" class="inline-block border border-purple-300 px-12 py-4 text-sm tracking-[0.3em] hover:bg-purple-100 hover:text-black transition-all duration-300 relative overflow-hidden group">
-                <span class="relative z-10">THE PATH BEGINS HERE</span>
-                <div class="absolute top-0 left-0 w-full h-full bg-white transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300 z-0"></div>
-            </a>
+    <!-- 強みセクション：ジグザグリズム -->
+    <section id="strengths" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Shepperdなら、こう変わります</h2>
+            
+            <div class="strength-row fade-up">
+                <div class="strength-text">
+                    <div class="strength-num">01</div>
+                    <h3 class="strength-head">「岐阜専用」の戦略で<br>ターゲットに届く</h3>
+                    <p>私たちは岐阜県以外の案件を受けません。地元の若者が使うSNS、通勤圏のリアルな事情、競合他社の動き。これらを徹底的にリサーチし、ピンポイントで響く採用ルートを構築します。</p>
+                </div>
+                <div class="strength-img">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="チームミーティング">
+                </div>
+            </div>
+
+            <div class="strength-row fade-up">
+                <div class="strength-text">
+                    <div class="strength-num">02</div>
+                    <h3 class="strength-head">若手が「ここで働きたい」と<br>思う言葉に翻訳</h3>
+                    <p>「給料が良い」だけでは若者は動きません。「どんなスキルが身につくか」「どんな仲間がいるか」。社長の熱い想いを、現代の求職者に刺さる言葉とデザインに変換して伝えます。</p>
+                </div>
+                <div class="strength-img">
+                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Web活用のイメージ">
+                </div>
+            </div>
+
+            <div class="strength-row fade-up">
+                <div class="strength-text">
+                    <div class="strength-num">03</div>
+                    <h3 class="strength-head">採用成功まで<br>全力で伴走します</h3>
+                    <p>ただのアドバイスでは終わりません。面接の日程調整から、内定後のフォローまで。社長の「右腕」となって実務を巻き取ります。一緒にガッツポーズをする瞬間まで、私たちは走り続けます。</p>
+                </div>
+                <div class="strength-img">
+                    <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="握手">
+                </div>
+            </div>
         </div>
     </section>
 
-    <footer class="w-full py-8 border-t border-purple-900 text-center text-xs text-purple-500 relative z-10">
-        &copy; 2024 KENDO CLUB. DESIGNED WITH SPIRIT.
+    <!-- 代表挨拶（写真変更・文章リニューアル） -->
+    <section id="representative" class="section-padding rep-section">
+        <div class="container">
+            <h2 class="section-title">代表挨拶</h2>
+            <div class="rep-container fade-up">
+                <div class="rep-image-box">
+                    <!-- 
+                         【重要】ここに添付された「ガッツポーズの男性写真」を入れてください。
+                         現在はイメージの近いダミー画像を入れています。
+                         例: <img src="img/k04.png" alt="代表 伊藤寛">
+                    -->
+                    <img src="img/k04.png" alt="代表 伊藤寛">
+                </div>
+                <div class="rep-message">
+                    <div class="rep-catch">
+                        岐阜の中小企業は、もっと強い。<br>
+                        「人」の力で、一緒に証明しましょう！
+                    </div>
+                    <p style="margin-bottom: 20px;">
+                        はじめまして。株式会社Shepperdの伊藤です。<br>
+                        私は一度岐阜を離れ、東京のITベンチャーで最先端のマーケティングを学んできました。
+                    </p>
+                    <p style="margin-bottom: 20px;">
+                        戻ってきて感じたのは、<strong>「岐阜には素晴らしい会社がたくさんあるのに、知られていないだけでもったいない！」</strong>という強烈な思いです。
+                    </p>
+                    <p style="margin-bottom: 30px;">
+                        採用活動は、孤独な戦いではありません。私が社長の隣で、泥臭く、全力でサポートします。<br>
+                        ITのノウハウと、若さあふれるフットワークで、御社の未来を担う人材を必ず連れてきます。<br>
+                        まずは社長の夢を、私に聞かせてください！
+                    </p>
+                    <p style="text-align: right; font-weight: bold; font-size: 1.2rem;">代表取締役　伊藤 寛</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 会社概要 -->
+    <section class="company-bg">
+        <div class="container fade-up">
+            <h2 class="section-title" style="color: #fff; border-bottom: none;">会社概要</h2>
+            <div style="text-align: center; margin-bottom: 30px; color: #ccc;">(Section Title Decoration Override)</div>
+            <table class="company-table">
+                <tr><th>会社名</th><td>株式会社Shepperd</td></tr>
+                <tr><th>代表者</th><td>伊藤 寛</td></tr>
+                <tr><th>所在地</th><td>岐阜県岐阜市（詳細住所は省略）</td></tr>
+                <tr><th>事業内容</th><td>採用ブランディング、Webマーケティング、採用実務代行</td></tr>
+                <tr><th>エリア</th><td>岐阜県全域</td></tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- お問い合わせ -->
+    <section id="contact" class="cta-section fade-up">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; font-family: var(--font-title); margin-bottom: 20px;">まずは無料相談から</h2>
+            <p style="margin-bottom: 40px; font-size: 1.1rem;">
+                「何から始めればいいか分からない」という状態でも大歓迎です。<br>
+                オンライン、または直接お伺いして、じっくりお話ししましょう。
+            </p>
+            <a href="#" class="btn" style="padding: 25px 80px; font-size: 1.5rem;">無料相談を申し込む</a>
+        </div>
+    </section>
+
+    <footer style="background: #222; color: #666; text-align: center; padding: 20px;">
+        <p>&copy; 2023 Shepperd Co., Ltd. All Rights Reserved.</p>
     </footer>
 
     <script>
-        // Custom Cursor Logic
-        const cursorDot = document.querySelector('.cursor-dot');
-        const cursorCircle = document.querySelector('.cursor-circle');
-
-        window.addEventListener('mousemove', (e) => {
-            gsap.to(cursorDot, { x: e.clientX, y: e.clientY, duration: 0.1 });
-            gsap.to(cursorCircle, { x: e.clientX, y: e.clientY, duration: 0.3 });
-        });
-
-        document.querySelectorAll('a, .cursor-pointer').forEach(el => {
-            el.addEventListener('mouseenter', () => {
-                gsap.to(cursorCircle, { scale: 1.5, borderColor: '#bf242a', duration: 0.3 });
+        // スクロール時のフェードインアニメーション
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting){
+                    entry.target.classList.add('active');
+                }
             });
-            el.addEventListener('mouseleave', () => {
-                gsap.to(cursorCircle, { scale: 1, borderColor: 'rgba(240, 240, 240, 0.3)', duration: 0.3 });
-            });
-        });
+        }, { threshold: 0.15 });
 
-        gsap.registerPlugin(ScrollTrigger);
-
-        // 1. Hero Animations
-        const tl = gsap.timeline();
-        tl.to('.hero-img-anim', { scale: 1, duration: 10, ease: "power1.out" }) // 背景画像のゆっくりとしたズームアウト
-          .to('.enso-circle', { scale: 1.5, duration: 2, ease: "power2.out" }, "-=9")
-          .to('.hero-text span', { y: 0, opacity: 1, duration: 1, stagger: 0.1, ease: "power3.out" }, "-=8.5")
-          .to('.hero-sub', { opacity: 1, duration: 1 }, "-=7.5")
-          .to('.scroll-hint', { opacity: 1, duration: 1 }, "-=7.5")
-          .to('.nav-bar', { opacity: 1, duration: 1 }, "-=8");
-
-        // 2. Image Reveal (Mask effect)
-        gsap.to('.mask-overlay', {
-            height: '0%', ease: "power2.inOut", duration: 1.5,
-            scrollTrigger: { trigger: '.mask-container', start: "top 75%" }
-        });
-
-        // 3. Text Reveal
-        gsap.from('.split-text', {
-            y: 50, opacity: 0, duration: 1,
-            scrollTrigger: { trigger: '.split-text', start: "top 80%" }
-        });
-        gsap.from('.fade-in-text', {
-            y: 30, opacity: 0, duration: 1, delay: 0.3,
-            scrollTrigger: { trigger: '.split-text', start: "top 80%" }
-        });
-
-        // 4. Horizontal Gallery Scroll
-        gsap.to('.gallery-wrapper', {
-            x: '-20%', duration: 1,
-            scrollTrigger: { trigger: '#gallery-section', start: "top center", scrub: 1 }
-        });
-        
-        gsap.from('.gallery-wrapper > div', {
-            y: 100, opacity: 0, duration: 0.8, stagger: 0.2,
-            scrollTrigger: { trigger: '#gallery-section', start: "top 70%" }
-        });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
     </script>
 </body>
 </html>
