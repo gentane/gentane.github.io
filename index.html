@@ -3,22 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>株式会社Shepperd | 岐阜県特化型 人材採用代行</title>
+    <title>株式会社Shepherd | 岐阜県特化型 人材採用代行</title>
     
-    <!-- Google Fonts: 親しみやすさと、しっかりした芯の強さを感じるフォント選定 -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 
     <style>
-        /* --- カラーパレット：岐阜の自然(緑) × 若さと情熱(オレンジ) --- */
+        /* --- カラーパレット --- */
         :root {
-            --primary-color: #e67e22; /* 元気なオレンジ */
+            --primary-color: #e67e22; /* エネルギッシュなオレンジ */
             --primary-dark: #d35400;
-            --secondary-color: #27ae60; /* 新緑のグリーン */
-            --accent-bg: #fdfaf6;     /* 温かいオフホワイト */
+            --secondary-color: #27ae60; /* 岐阜の緑 */
+            --accent-bg: #fdfaf6;
             --text-main: #2c3e50;
-            --font-title: 'Zen Kaku Gothic New', sans-serif;
+            --font-title: 'Zen Kaku Gothic New', sans-serif; /* 太く力強いゴシック */
             --font-body: 'Noto Sans JP', sans-serif;
         }
 
@@ -52,23 +52,11 @@
             transition: 0.3s;
             z-index: 1;
         }
-        .btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: rgba(255,255,255,0.2);
-            transform: skewX(-20deg);
-            transition: 0.5s;
-            z-index: -1;
-        }
         .btn:hover {
             transform: translateY(-5px);
             box-shadow: 0 15px 30px rgba(230, 126, 34, 0.5);
+            background: var(--primary-color);
         }
-        .btn:hover::before { left: 100%; }
 
         /* --- ヘッダー --- */
         header {
@@ -85,11 +73,12 @@
         }
         .logo {
             font-family: var(--font-title);
-            font-size: 1.5rem;
-            font-weight: 800;
+            font-size: 1.6rem;
+            font-weight: 900;
             color: var(--text-main);
             display: flex;
             align-items: center;
+            letter-spacing: 0.05em;
         }
         .logo span { color: var(--primary-color); margin-right: 5px; font-size: 2rem; line-height: 1; }
         
@@ -97,7 +86,7 @@
         nav li a { font-weight: 700; font-size: 0.95rem; }
         nav li a:hover { color: var(--primary-color); }
 
-        /* --- ヒーローセクション（動きを強化） --- */
+        /* --- ヒーローセクション（大幅修正：バッジを目立たせる） --- */
         .hero {
             position: relative;
             height: 100vh;
@@ -106,26 +95,26 @@
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            background-color: #000; /* 画像ロード前の背景 */
+            background-color: #000;
         }
 
-        /* 背景画像のアニメーション（ズームイン＆パン） */
+        /* 背景：ゆっくり動く */
         .hero-bg {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
             background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80') center/cover no-repeat;
             opacity: 0.6;
-            animation: heroBgMove 15s ease-in-out infinite alternate;
+            animation: heroBgMove 20s ease-in-out infinite alternate;
         }
         @keyframes heroBgMove {
-            0% { transform: scale(1) translate(0, 0); }
-            100% { transform: scale(1.2) translate(-20px, 0); }
+            0% { transform: scale(1); }
+            100% { transform: scale(1.15); }
         }
 
         .hero-overlay {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(to right, rgba(255,255,255,0.9), rgba(255,255,255,0.6));
+            background: linear-gradient(to right, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.7) 60%, rgba(255,255,255,0.3) 100%);
         }
 
         .hero-content {
@@ -133,10 +122,37 @@
             z-index: 2;
             text-align: left;
             width: 90%;
-            max-width: 1000px;
+            max-width: 1100px;
         }
 
-        /* テキストアニメーション：下からスッ、左からライン */
+        /* ★修正：超目立つバッジデザイン */
+        .hero-badge-wrapper {
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards 0.2s;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #fff;
+            font-size: 2.2rem; /* 文字サイズ大きく */
+            font-weight: 900;
+            font-family: var(--font-title);
+            padding: 15px 40px;
+            border-radius: 4px;
+            box-shadow: 10px 10px 0 var(--text-main); /* 影を濃くしてポップに */
+            border: 3px solid #fff;
+            transform: rotate(-2deg); /* 動きをつける */
+            letter-spacing: 0.05em;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5) rotate(-2deg); opacity: 0; }
+            100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+        }
+
+        /* テキストアニメーション */
         .anim-box { overflow: hidden; margin-bottom: 10px; }
         .anim-text {
             display: block;
@@ -144,44 +160,27 @@
             opacity: 0;
             animation: textSlideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-        .delay-1 { animation-delay: 0.3s; }
-        .delay-2 { animation-delay: 0.5s; }
-        .delay-3 { animation-delay: 0.7s; } /* ボタン用 */
+        .delay-1 { animation-delay: 0.5s; }
+        .delay-2 { animation-delay: 0.7s; }
+        .delay-3 { animation-delay: 0.9s; }
 
         @keyframes textSlideUp {
-            0% { transform: translateY(100%); opacity: 0; }
-            100% { transform: translateY(0); opacity: 1; }
-        }
-
-        /* キャッチコピーの強調 */
-        .hero-badge {
-            display: inline-block;
-            background: var(--primary-color);
-            color: #fff;
-            padding: 8px 20px;
-            font-weight: bold;
-            border-radius: 4px;
-            margin-bottom: 20px;
-            transform: translateX(-50px);
-            opacity: 0;
-            animation: slideInLeft 0.8s ease forwards 0.2s;
-        }
-        @keyframes slideInLeft {
-            to { transform: translateX(0); opacity: 1; }
+            to { transform: translateY(0); opacity: 1; }
         }
 
         .hero h1 {
             font-family: var(--font-title);
             font-size: 3.5rem;
             line-height: 1.2;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             color: #222;
+            letter-spacing: -0.02em;
         }
         .hero h1 strong {
-            background: linear-gradient(transparent 70%, #ffd700 70%);
+            background: linear-gradient(transparent 65%, #ffd700 65%);
         }
 
-        /* スクロールダウンの動き */
+        /* スクロールダウン */
         .scroll-down {
             position: absolute;
             bottom: 30px;
@@ -189,7 +188,6 @@
             transform: translateX(-50%);
             text-align: center;
             font-size: 0.8rem;
-            letter-spacing: 0.1em;
             color: var(--text-main);
             animation: fadeBlink 2s infinite;
         }
@@ -200,7 +198,7 @@
             height: 60px;
             background: var(--text-main);
             margin: 10px auto 0;
-            animation: lineExtend 2s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+            animation: lineExtend 2s infinite;
         }
         @keyframes lineExtend {
             0% { height: 0; opacity: 0; }
@@ -208,22 +206,15 @@
             100% { height: 0; opacity: 0; transform: translateY(60px); }
         }
 
-        /* --- セクション2以降のデザイン（動きのあるレイアウト） --- */
-        
-        /* 課題セクション */
-        .problem-section {
-            background-color: var(--accent-bg);
-            position: relative;
-        }
+        /* --- 課題セクション --- */
+        .problem-section { background-color: var(--accent-bg); }
         .section-title {
             text-align: center;
             font-size: 2.2rem;
             font-family: var(--font-title);
             margin-bottom: 60px;
             position: relative;
-            display: inline-block;
-            left: 50%;
-            transform: translateX(-50%);
+            font-weight: 700;
         }
         .section-title::after {
             content: '';
@@ -253,46 +244,30 @@
             border-left-color: var(--primary-color);
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
         }
-        .problem-card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .problem-icon {
-            color: var(--primary-color);
-            font-size: 1.5rem;
-        }
+        .problem-icon { color: var(--primary-color); font-size: 1.5rem; margin-right: 10px; }
 
-        /* 強み（ジグザグレイアウト） */
+        /* --- 強み（ジグザグレイアウト） --- */
         .strength-row {
             display: flex;
             align-items: center;
             gap: 60px;
             margin-bottom: 80px;
         }
-        .strength-row:nth-child(even) {
-            flex-direction: row-reverse;
-        }
+        .strength-row:nth-child(even) { flex-direction: row-reverse; }
+        
         .strength-img {
             flex: 1;
             border-radius: 20px;
             overflow: hidden;
             box-shadow: 20px 20px 0 var(--accent-bg);
         }
-        .strength-img img {
-            transition: transform 0.5s;
-        }
-        .strength-row:hover .strength-img img {
-            transform: scale(1.05);
-        }
-        .strength-text {
-            flex: 1;
-        }
+        .strength-img img { transition: transform 0.5s; }
+        .strength-row:hover .strength-img img { transform: scale(1.05); }
+        
+        .strength-text { flex: 1; }
         .strength-num {
             font-size: 4rem;
-            font-weight: 800;
+            font-weight: 900;
             color: #ececec;
             line-height: 1;
             margin-bottom: -20px;
@@ -306,11 +281,8 @@
             margin-bottom: 20px;
         }
 
-        /* --- 代表挨拶（写真変更に対応したデザイン） --- */
-        .rep-section {
-            background: #fff;
-            padding-bottom: 0;
-        }
+        /* --- 代表挨拶 --- */
+        .rep-section { background: #fff; padding-bottom: 0; }
         .rep-container {
             display: flex;
             align-items: center;
@@ -321,8 +293,6 @@
             flex: 0 0 400px;
             position: relative;
         }
-        
-        /* 写真の装飾：勢いと若さを表現 */
         .rep-image-box img {
             border-radius: 20px;
             box-shadow: 0 20px 50px rgba(0,0,0,0.15);
@@ -349,9 +319,7 @@
             z-index: 1;
         }
 
-        .rep-message {
-            flex: 1;
-        }
+        .rep-message { flex: 1; }
         .rep-catch {
             font-size: 2rem;
             font-weight: bold;
@@ -382,15 +350,12 @@
         .company-table th { color: var(--primary-color); width: 30%; }
 
         /* CTA */
-        .cta-section {
-            text-align: center;
-            background: #fff;
-            padding: 100px 0;
-        }
+        .cta-section { text-align: center; background: #fff; padding: 100px 0; }
 
         /* --- レスポンシブ --- */
         @media (max-width: 768px) {
             .hero h1 { font-size: 2.2rem; }
+            .hero-badge { font-size: 1.4rem; padding: 10px 20px; }
             .strength-row, .strength-row:nth-child(even), .rep-container {
                 flex-direction: column;
                 gap: 30px;
@@ -400,7 +365,6 @@
             .header-inner { padding: 15px; }
         }
         
-        /* アニメーション用クラス */
         .fade-up { opacity: 0; transform: translateY(30px); transition: 1s; }
         .fade-up.active { opacity: 1; transform: translateY(0); }
     </style>
@@ -408,7 +372,7 @@
 <body>
 
     <header>
-        <div class="logo"><span>●</span>Shepperd</div>
+        <div class="logo"><span>●</span>Shepherd</div>
         <nav>
             <ul>
                 <li><a href="#problem">課題</a></li>
@@ -419,12 +383,16 @@
         </nav>
     </header>
 
-    <!-- ヒーローセクション：動きを強化 -->
+    <!-- ヒーローセクション -->
     <section class="hero">
         <div class="hero-bg"></div>
         <div class="hero-overlay"></div>
         <div class="hero-content container">
-            <div class="hero-badge">岐阜県限定・中小企業専門</div>
+            
+            <!-- ★ここを大きく目立たせました -->
+            <div class="hero-badge-wrapper">
+                <div class="hero-badge">岐阜県限定・中小企業専門</div>
+            </div>
             
             <div class="anim-box">
                 <h1 class="anim-text delay-1">
@@ -451,31 +419,31 @@
         <div class="scroll-down">SCROLL</div>
     </section>
 
-    <!-- 課題セクション -->
+    <!-- 課題セクション（採用担当者も意識した文言へ） -->
     <section id="problem" class="section-padding problem-section">
         <div class="container fade-up">
-            <h2 class="section-title">社長、こんなお悩みで消耗していませんか？</h2>
+            <h2 class="section-title">採用に関する、こんなお悩みありませんか？</h2>
             <div class="problem-grid">
                 <div class="problem-card">
                     <h3><span class="problem-icon">✖</span> 反応がない</h3>
-                    <p>大手サイトに高い掲載費を払っても、閲覧数すら伸びない。岐阜の求職者がどこを見ているのか分からない。</p>
+                    <p>大手サイトに掲載しても閲覧数が伸びない。岐阜の求職者がどこを見ているのか、効果的な媒体が分からない。</p>
                 </div>
                 <div class="problem-card">
                     <h3><span class="problem-icon">✖</span> ミスマッチ</h3>
-                    <p>やっと応募が来ても、「思っていた仕事と違う」とすぐに辞めてしまう。若手の考え方が理解できない。</p>
+                    <p>やっと応募が来ても、「思っていた仕事と違う」と辞退される。自社の魅力が正しく伝わっていない気がする。</p>
                 </div>
                 <div class="problem-card">
-                    <h3><span class="problem-icon">✖</span> 時間がない</h3>
-                    <p>専任の採用担当がおらず、社長自ら面接調整や書類選考を行っており、本業に集中できない。</p>
+                    <h3><span class="problem-icon">✖</span> 業務過多</h3>
+                    <p>他の業務と兼任で採用を行っており、日程調整やスカウト業務に時間を割けず、良い人材を逃している。</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 強みセクション：ジグザグリズム -->
+    <!-- 強みセクション -->
     <section id="strengths" class="section-padding">
         <div class="container">
-            <h2 class="section-title">Shepperdなら、こう変わります</h2>
+            <h2 class="section-title">Shepherdなら、こう変わります</h2>
             
             <div class="strength-row fade-up">
                 <div class="strength-text">
@@ -492,7 +460,7 @@
                 <div class="strength-text">
                     <div class="strength-num">02</div>
                     <h3 class="strength-head">若手が「ここで働きたい」と<br>思う言葉に翻訳</h3>
-                    <p>「給料が良い」だけでは若者は動きません。「どんなスキルが身につくか」「どんな仲間がいるか」。社長の熱い想いを、現代の求職者に刺さる言葉とデザインに変換して伝えます。</p>
+                    <p>「条件」だけでは若者は動きません。「どんなスキルが身につくか」「どんな仲間がいるか」。企業の熱い想いを、現代の求職者に刺さる言葉とデザインに変換して伝えます。</p>
                 </div>
                 <div class="strength-img">
                     <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Web活用のイメージ">
@@ -502,8 +470,8 @@
             <div class="strength-row fade-up">
                 <div class="strength-text">
                     <div class="strength-num">03</div>
-                    <h3 class="strength-head">採用成功まで<br>全力で伴走します</h3>
-                    <p>ただのアドバイスでは終わりません。面接の日程調整から、内定後のフォローまで。社長の「右腕」となって実務を巻き取ります。一緒にガッツポーズをする瞬間まで、私たちは走り続けます。</p>
+                    <h3 class="strength-head">採用チームの「一員」として<br>全力で伴走します</h3>
+                    <p>ただのアドバイスでは終わりません。面接の日程調整から、内定後のフォローまで。採用担当者様の負担を減らし、チームの一員として実務を巻き取ります。一緒にガッツポーズをする瞬間まで走り続けます。</p>
                 </div>
                 <div class="strength-img">
                     <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="握手">
@@ -512,18 +480,14 @@
         </div>
     </section>
 
-    <!-- 代表挨拶（写真変更・文章リニューアル） -->
+    <!-- 代表挨拶 -->
     <section id="representative" class="section-padding rep-section">
         <div class="container">
             <h2 class="section-title">代表挨拶</h2>
             <div class="rep-container fade-up">
                 <div class="rep-image-box">
-                    <!-- 
-                         【重要】ここに添付された「ガッツポーズの男性写真」を入れてください。
-                         現在はイメージの近いダミー画像を入れています。
-                         例: <img src="img/k04.png" alt="代表 伊藤寛">
-                    -->
-                    <img src="img/k04.png" alt="代表 伊藤寛">
+                    <!-- 添付のガッツポーズ男性写真を入れてください -->
+                   <img src="img/k04.png" alt="代表 伊藤寛">
                 </div>
                 <div class="rep-message">
                     <div class="rep-catch">
@@ -531,16 +495,16 @@
                         「人」の力で、一緒に証明しましょう！
                     </div>
                     <p style="margin-bottom: 20px;">
-                        はじめまして。株式会社Shepperdの伊藤です。<br>
+                        はじめまして。株式会社Shepherdの伊藤です。<br>
                         私は一度岐阜を離れ、東京のITベンチャーで最先端のマーケティングを学んできました。
                     </p>
                     <p style="margin-bottom: 20px;">
                         戻ってきて感じたのは、<strong>「岐阜には素晴らしい会社がたくさんあるのに、知られていないだけでもったいない！」</strong>という強烈な思いです。
                     </p>
                     <p style="margin-bottom: 30px;">
-                        採用活動は、孤独な戦いではありません。私が社長の隣で、泥臭く、全力でサポートします。<br>
+                        採用活動は、孤独な戦いではありません。私たちが皆様の隣で、泥臭く、全力でサポートします。<br>
                         ITのノウハウと、若さあふれるフットワークで、御社の未来を担う人材を必ず連れてきます。<br>
-                        まずは社長の夢を、私に聞かせてください！
+                        まずは皆様のビジョンを、私に聞かせてください！
                     </p>
                     <p style="text-align: right; font-weight: bold; font-size: 1.2rem;">代表取締役　伊藤 寛</p>
                 </div>
@@ -548,13 +512,12 @@
         </div>
     </section>
 
-    <!-- 会社概要 -->
+    <!-- 会社概要（社名修正） -->
     <section class="company-bg">
         <div class="container fade-up">
             <h2 class="section-title" style="color: #fff; border-bottom: none;">会社概要</h2>
-            <div style="text-align: center; margin-bottom: 30px; color: #ccc;">(Section Title Decoration Override)</div>
             <table class="company-table">
-                <tr><th>会社名</th><td>株式会社Shepperd</td></tr>
+                <tr><th>会社名</th><td>株式会社Shepherd</td></tr>
                 <tr><th>代表者</th><td>伊藤 寛</td></tr>
                 <tr><th>所在地</th><td>岐阜県岐阜市（詳細住所は省略）</td></tr>
                 <tr><th>事業内容</th><td>採用ブランディング、Webマーケティング、採用実務代行</td></tr>
@@ -576,11 +539,10 @@
     </section>
 
     <footer style="background: #222; color: #666; text-align: center; padding: 20px;">
-        <p>&copy; 2023 Shepperd Co., Ltd. All Rights Reserved.</p>
+        <p>&copy; 2023 Shepherd Co., Ltd. All Rights Reserved.</p>
     </footer>
 
     <script>
-        // スクロール時のフェードインアニメーション
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if(entry.isIntersecting){
